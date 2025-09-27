@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UrlShortener</title>
+    <link rel="stylesheet" href="{% static 'app1/mainView.css' %}">
+</head>
+<body>
+    <div class="main-layout">
+        <!-- LEFT SIDE -->
+        <div class="header">
+                <h1 class="welcome">Welcome {{ user }}</h1>
+                <form method="post" action="{% url 'logout' %}" class="logout-form">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-logout">Logout</button>
+                </form>
+        </div>
+        <div class="subBox">
+            <div class="left-panel">
+            <div class="card">
+                <h2 class="form-title">Short a Link</h2>
+                <form action="" method="post" class="shortener-form">
+                    {% csrf_token %}
+                    <input type="text" name="url" class="input-url" placeholder="Enter your URL here...">
+                    {% if errors %}
+                        <ul class="error-list">
+                            {% for error in errors %}
+                                <li class="error">{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                    <button name="shortLink" type="submit" class="btn-submit">Short the Link</button>
+                </form>
+            </div>
+            </div>
+        </div>
+        {% if urls %}
+            <div class="right-panel">
+                        <div class="card table-card">
+                            <h2 class="form-title">Your Shortened URLs</h2>
+                            <table class="url-table">
+                                <thead>
+                                    <tr>
+                                        <th>Shortened URL</th>
+                                        <th>Original URL</th>
+                                        <th>Remove</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for url in urls %}
+                                    <tr>
+                                        <td>
+                                            <div class="url-cell">{{currHost}}{{ url.ID }}</div>
+                                        </td>
+                                        <td>
+                                            <div class="url-cell">{{ url.URL }}</div>
+                                        </td>
+                                        <td>
+                                            <form action="" method="post">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn-remove" name="delete" value="{{url.ID}}">Delete</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                    </div>
+            </div>
+        {% endif %}
+
+    </div>
+</body>
+</html>
+
+

@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{% static 'app1/Login.css' %}">
+</head>
+<body>
+    <div class="container">
+        <form action="" method="post" class="login-form">
+            {% csrf_token %}
+            <h2 class="form-title">Login</h2>
+            {% for field in form %}
+                <div class="form-group">
+                    {{ field.label_tag }}  
+                    {{ field }}  
+                    <div class="error">{{ field.errors }}</div>
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn-submit">Login</button>
+            <div class="subContainer">
+                <a class="createAccount" href="{% url 'register' %}">Create Account</a>
+            </div>
+        </form>
+    </div>
+    <footer class="footer"><a href="{% url 'myInfo'%}">Made by Jesus Xibille</a></footer>
+</body>
+</html>

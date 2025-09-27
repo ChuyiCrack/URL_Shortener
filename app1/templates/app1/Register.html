@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="{% static 'app1/Register.css' %}">
+</head>
+<body>
+    <div class="container">
+        <form method="post" class="register-form">
+            {% csrf_token %}
+            <h2 class="form-title">Sign Up</h2>
+            {% for field in form %}
+                <div class="form-group">
+                    {{ field.label_tag }}  
+                    {{ field }}  
+                    <div class="error">{{ field.errors }}</div>
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn-submit">Sign up</button>
+            <div class="subContainer">
+                <a href="{% url 'login' %}">I already have an Account</a>
+            </div>
+        </form>
+    </div>
+    <footer class="footer"><a href="{% url 'myInfo'%}">Made by Jesus Xibille</a></footer>
+</body>
+</html>
